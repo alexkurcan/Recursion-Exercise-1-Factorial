@@ -17,10 +17,10 @@ import java.util.Scanner;
  * 
  * Example: 100! is a huge number with 158 digits!
  * 
- * @author Alex Kurcan
+ * @author Your Name
  */
 public class Exercise18_01 {
-
+    
     /**
      * Recursive factorial method using BigInteger
      * 
@@ -31,30 +31,30 @@ public class Exercise18_01 {
      * @return n! as a BigInteger
      */
     public static BigInteger factorial(BigInteger n) {
-        // Base case
+        // Base case: 0! = 1
         if (n.equals(BigInteger.ZERO)) {
             return BigInteger.ONE;
         }
-
-        // Recursive case
+        
+        // Recursive case: n! = n * (n-1)!
         return n.multiply(factorial(n.subtract(BigInteger.ONE)));
     }
-
+    
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-
+        
         System.out.print("Enter a non-negative integer: ");
         int number = input.nextInt();
-
+        
         // Convert to BigInteger
         BigInteger n = new BigInteger(String.valueOf(number));
-
+        
         // Calculate factorial
         BigInteger result = factorial(n);
-
+        
         // Display result
         System.out.println(number + "! = " + result);
-
+        
         input.close();
     }
 }
